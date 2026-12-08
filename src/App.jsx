@@ -29,6 +29,11 @@ const AdminDashboard = lazy(() => import('./pages/admin/AdminDashboard'));
 const AdminUsers = lazy(() => import('./pages/admin/AdminUsers'));
 const AdminCategories = lazy(() => import('./pages/admin/AdminCategories'));
 const NotFound = lazy(() => import('./pages/NotFound'));
+const CreditCards = lazy(() => import('./pages/credit-cards/CreditCards'));
+const CardDetail = lazy(() => import('./pages/credit-cards/CardDetail'));
+const Purchases = lazy(() => import('./pages/credit-cards/Purchases'));
+const Invoices = lazy(() => import('./pages/credit-cards/Invoices'));
+const Recurrences = lazy(() => import('./pages/recurrences/Recurrences'));
 
 export default function App() {
   return (
@@ -57,6 +62,11 @@ export default function App() {
                       <Route path="/app/categorias" element={<Categories />} />
                       <Route path="/app/transferencias" element={<Transfers />} />
                       <Route path="/app/metas" element={<Goals />} />
+                      <Route path="/app/recorrencias" element={<Recurrences />} />
+                      <Route path="/app/cartoes" element={<CreditCards />} />
+                      <Route path="/app/cartoes/:id" element={<CardDetail />} />
+                      <Route path="/app/compras" element={<Purchases />} />
+                      <Route path="/app/faturas" element={<Invoices />} />
                       <Route path="/app/orcamentos" element={<Budgets />} />
                       <Route path="/app/relatorios" element={<Reports />} />
                       <Route path="/app/perfil" element={<Profile />} />

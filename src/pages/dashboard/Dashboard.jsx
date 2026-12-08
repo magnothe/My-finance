@@ -5,7 +5,7 @@ import {
 } from 'recharts';
 import {
   ArrowDownLeft, ArrowUpRight, ArrowLeftRight, History, Bell, Eye, EyeOff, ArrowDown, ArrowUp,
-  Scale, Clock, CircleCheck, TriangleAlert, Target, Wallet,
+  Scale, Clock, CircleCheck, TriangleAlert, Target, Wallet, CreditCard,
 } from 'lucide-react';
 import Page, { openQuickAdd } from '../../layouts/Page';
 import { useDataChanged } from '../../layouts/AppLayout';
@@ -147,7 +147,7 @@ export default function Dashboard() {
             <Kpi icon={ArrowDownLeft} label="Receitas do mês" tone="income" value={formatMoney(s.income.forecast)}
               foot={`${formatMoney(s.income.received)} recebidos`} />
             <Kpi icon={ArrowUpRight} label="Despesas do mês" tone="expense" value={formatMoney(s.expense.forecast)}
-              foot={`${formatMoney(s.expense.paid)} pagas`} />
+              foot={`${formatMoney(s.expense.paid)} pagas${s.expense.card_pending ? ` · ${formatMoney(s.expense.card_pending)} no cartão` : ''}`} />
             <Kpi icon={Clock} label="Despesas pendentes" tone="warning" value={formatMoney(s.expense.pending)}
               foot={s.expense.overdue > 0 ? `${formatMoney(s.expense.overdue)} vencidas` : `${s.transactions_count} lançamentos no mês`} />
           </div>
@@ -262,6 +262,13 @@ export default function Dashboard() {
                 <h3 className="card__title">Próximos vencimentos</h3>
                 <Link to="/app/despesas?status=pending" className="card__link">Ver todos</Link>
               </div>
+              {data.overview.invoices_to_pay.map((inv) => (
+                <div key={`inv-${inv.id}`} className={`alert ${inv.effective_status === 'overdue' ? 'alert--danger' : 'alert--warning'}`} style={{ alignItems: 'center', marginBottom: 10 }}>
+                  <CreditCard size={18} />
+                  <span className="grow">Fatura {inv.card?.name}: <strong>{formatMoney(inv.total_amount)}</strong> · vence {formatDate(inv.due_date, { day: '2-digit', month: 'short' })}</span>
+                  <Link to="/app/faturas" className="btn btn--primary btn--sm">Pagar</Link>
+                </div>
+              ))}
               {data.upcoming.length === 0 ? (
                 <EmptyState icon={CircleCheck} title="Tudo em dia!">Nenhuma despesa pendente.</EmptyState>
               ) : (

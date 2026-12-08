@@ -58,3 +58,22 @@ export function parseMoneyInput(value) {
   const normalized = str.includes(',') ? str.replace(/\./g, '').replace(',', '.') : str;
   return Number(normalized);
 }
+
+export const FREQUENCIES = {
+  weekly: 'Semanal',
+  monthly: 'Mensal',
+  bimonthly: 'Bimestral',
+  quarterly: 'Trimestral',
+  semiannual: 'Semestral',
+  annual: 'Anual',
+};
+
+export const INVOICE_STATUS = {
+  open: { label: 'Aberta', tone: 'primary' },
+  closed: { label: 'Fechada', tone: 'warning' },
+  overdue: { label: 'Vencida', tone: 'danger' },
+  paid: { label: 'Paga', tone: 'success' },
+};
+
+/** "2026-07" ou {reference_month, reference_year} -> "Jul/2026" */
+export const invoiceLabel = (inv) => `${MONTHS_SHORT[inv.reference_month - 1]}/${inv.reference_year}`;

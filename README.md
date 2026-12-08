@@ -18,7 +18,7 @@ Frontend do **MyFinance**, *sua vida financeira organizada em um só lugar*.
 | Área | Telas |
 | --- | --- |
 | Pública | Página inicial, Login, Cadastro, Recuperar senha, Redefinir senha |
-| Usuário | Dashboard, Receitas, Despesas, Histórico, Transferências, Contas, Categorias, Orçamentos, Metas, Relatórios (CSV e PDF), Perfil, Configurações |
+| Usuário | Dashboard, Receitas, Despesas, Histórico, Transferências, Despesas recorrentes, Cartões de crédito (com faturas mês a mês), Faturas, Compras parceladas, Contas, Categorias, Orçamentos, Metas, Relatórios (CSV e PDF), Perfil, Configurações |
 | Admin | Painel com indicadores, Usuários (ativar/desativar), Categorias padrão |
 
 ## Como rodar
@@ -47,7 +47,7 @@ src/
 ├── contexts/     # Auth, Theme, Toast, Period (mês selecionado)
 ├── hooks/        # useAsync, useChartColors
 ├── layouts/      # AppLayout (sidebar + barra inferior), Page, AuthLayout
-├── pages/        # auth, dashboard, accounts, categories, transactions, transfers, goals, budgets, reports, profile, admin
+├── pages/        # auth, dashboard, accounts, categories, transactions, transfers, recurrences, credit-cards, goals, budgets, reports, profile, admin
 ├── routes/       # guards de rota (privada, admin, pública)
 ├── services/     # axios + endpoints da API
 ├── styles/       # global.css com tokens de tema claro/escuro

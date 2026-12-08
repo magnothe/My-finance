@@ -77,11 +77,44 @@ export const budgetApi = {
   remove: (id) => del(`/budgets/${id}`),
 };
 
+export const cardApi = {
+  list: (p) => get('/credit-cards', p),
+  get: (id) => get(`/credit-cards/${id}`),
+  create: (b) => post('/credit-cards', b),
+  update: (id, b) => put(`/credit-cards/${id}`, b),
+  remove: (id) => del(`/credit-cards/${id}`),
+  invoices: (id) => get(`/credit-cards/${id}/invoices`),
+};
+
+export const invoiceApi = {
+  list: (p) => get('/invoices', p),
+  get: (id) => get(`/invoices/${id}`),
+  pay: (id, b) => patch(`/invoices/${id}/pay`, b),
+};
+
+export const purchaseApi = {
+  list: (p) => get('/purchases', p),
+  create: (b) => post('/purchases', b),
+  installments: (id) => get(`/purchases/${id}/installments`),
+  cancel: (id) => del(`/purchases/${id}`),
+};
+
+export const recurrenceApi = {
+  list: (p) => get('/recurrences', p),
+  get: (id) => get(`/recurrences/${id}`),
+  create: (b) => post('/recurrences', b),
+  update: (id, b) => put(`/recurrences/${id}`, b),
+  pause: (id) => patch(`/recurrences/${id}/pause`),
+  resume: (id) => patch(`/recurrences/${id}/resume`),
+  end: (id) => del(`/recurrences/${id}`),
+};
+
 export const reportApi = {
   income: (p) => get('/reports/income', p),
   expenses: (p) => get('/reports/expenses', p),
   cashFlow: (p) => get('/reports/cash-flow', p),
   goals: () => get('/reports/goals'),
+  cards: (p) => get('/reports/credit-cards', p),
   csv: (p) => api.get('/reports/export/csv', { params: p, responseType: 'blob' }),
 };
 

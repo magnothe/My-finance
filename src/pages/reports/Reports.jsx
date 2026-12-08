@@ -15,6 +15,7 @@ const TABS = [
   { value: 'expense', label: 'Despesas' },
   { value: 'income', label: 'Receitas' },
   { value: 'cash-flow', label: 'Fluxo de caixa' },
+  { value: 'cards', label: 'Cartões' },
   { value: 'goals', label: 'Metas' },
 ];
 
@@ -37,6 +38,7 @@ export default function Reports() {
     if (tab === 'income') return reportApi.income(query);
     if (tab === 'expense') return reportApi.expenses(query);
     if (tab === 'cash-flow') return reportApi.cashFlow({ start_date: query.start_date, end_date: query.end_date, account_id: query.account_id });
+    if (tab === 'cards') return reportApi.cards({ start_date: query.start_date, end_date: query.end_date });
     return reportApi.goals();
   }, [tab, JSON.stringify(query)]);
 
@@ -80,12 +82,12 @@ export default function Reports() {
           <div className="grid grid--4" style={{ gap: 12 }}>
             <Field label="De"><input type="date" className="input" value={filters.start_date} onChange={set('start_date')} /></Field>
             <Field label="Até"><input type="date" className="input" value={filters.end_date} onChange={set('end_date')} /></Field>
-            <Field label="Conta">
+            {tab !== 'cards' && <Field label="Conta">
               <select className="select" value={filters.account_id} onChange={set('account_id')}>
                 <option value="">Todas</option>
                 {(options?.accounts || []).map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}
               </select>
-            </Field>
+            </Field>}
             {isTx && (
               <Field label="Categoria">
                 <select className="select" value={filters.category_id} onChange={set('category_id')}>
@@ -112,7 +114,8 @@ export default function Reports() {
         : loading || !data ? <Spinner />
           : isTx ? <TransactionsReport data={data} type={tab} colors={colors} />
             : tab === 'cash-flow' ? <CashFlowReport data={data} colors={colors} />
-              : <GoalsReport data={data} />}
+              : tab === 'cards' ? <CardsReport data={data} />
+                : <GoalsReport data={data} />}
     </Page>
   );
 }
@@ -221,6 +224,72 @@ function CashFlowReport({ data, colors }) {
                 <Line type="monotone" dataKey="outflow" name="Saídas" stroke={colors.negative} strokeWidth={2} dot={false} />
               </LineChart>
             </ResponsiveContainer>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function CardsReport({ data }) {
+  const t = data.totals;
+  return (
+    <div className="stack" style={{ gap: 20 }}>
+      <div className="grid grid--4">
+        <div className="card kpi"><span className="kpi__label">Limite total</span><span className="kpi__value">{formatMoney(t.credit_limit)}</span></div>
+        <div className="card kpi"><span className="kpi__label">Limite comprometido</span><span className="kpi__value text-expense">{formatMoney(t.committed)}</span></div>
+        <div className="card kpi"><span className="kpi__label">Faturas no período</span><span className="kpi__value">{formatMoney(t.invoices_total)}</span></div>
+        <div className="card kpi"><span className="kpi__label">Pagamentos realizados</span><span className="kpi__value text-income">{formatMoney(t.paid)}</span></div>
+      </div>
+      <div className="grid grid--2">
+        <div className="card">
+          <div className="card__header"><h3 className="card__title">Limite por cartão</h3></div>
+          <div className="stack">
+            {data.cards.map((c) => (
+              <div key={c.id} className="stack stack--sm">
+                <div className="row row--between"><strong>{c.name}</strong><span className="subtle">{formatMoney(c.used_limit)} / {formatMoney(c.credit_limit)}</span></div>
+                <Progress value={c.used_percent} />
+              </div>
+            ))}
+            {!data.cards.length && <EmptyState title="Nenhum cartão" />}
+          </div>
+        </div>
+        <div className="card">
+          <div className="card__header"><h3 className="card__title">Faturas com vencimento no período</h3></div>
+          {!data.invoices.length ? <EmptyState title="Nenhuma fatura no período" /> : (
+            <div className="list">
+              {data.invoices.map((i) => (
+                <div key={i.id} className="list-item">
+                  <div className="grow">
+                    <div className="list-item__title">{i.card?.name} · {String(i.reference_month).padStart(2, '0')}/{i.reference_year}</div>
+                    <div className="list-item__meta">Vence {formatDate(i.due_date)}{i.paid_at ? ` · paga ${formatDate(i.paid_at)}` : ''}</div>
+                  </div>
+                  <span className={`badge ${i.status === 'paid' ? 'badge--success' : 'badge--warning'}`}>{i.status === 'paid' ? 'Paga' : 'A pagar'}</span>
+                  <div className="list-item__amount">{formatMoney(i.total_amount)}</div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+      <div className="card card--flush">
+        <div className="card__header" style={{ paddingBottom: 14 }}><h3 className="card__title">Compras no período</h3></div>
+        {!data.purchases.length ? <EmptyState title="Nenhuma compra no período" /> : (
+          <div className="table-wrap">
+            <table className="table">
+              <thead><tr><th>Data</th><th>Descrição</th><th>Cartão</th><th>Parcelas</th><th className="right">Total</th></tr></thead>
+              <tbody>
+                {data.purchases.map((p) => (
+                  <tr key={p.id} style={{ opacity: p.status === 'cancelled' ? 0.5 : 1 }}>
+                    <td>{formatDate(p.purchase_date, { day: '2-digit', month: 'short' })}</td>
+                    <td>{p.description}</td>
+                    <td>{p.card?.name}</td>
+                    <td>{p.paid_installments}/{p.installments_count} pagas</td>
+                    <td className="right" style={{ fontWeight: 700 }}>{formatMoney(p.total_amount)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         )}
       </div>

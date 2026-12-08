@@ -137,10 +137,10 @@ img, svg { display: block; }
   z-index: 30;
 }
 .sidebar__nav { display: flex; flex-direction: column; gap: 2px; margin-top: 22px; overflow-y: auto; flex: 1; }
-.sidebar__section { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-3); padding: 14px 12px 6px; }
+.sidebar__section { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-3); padding: 12px 12px 4px; }
 .nav-link {
   display: flex; align-items: center; gap: 12px;
-  padding: 10px 12px; border-radius: 12px;
+  padding: 8px 12px; border-radius: 12px;
   color: var(--text-2); font-weight: 600; font-size: 14px;
   transition: background 0.15s, color 0.15s;
   background: none; border: 0; cursor: pointer; width: 100%; text-align: left;
@@ -460,6 +460,30 @@ img, svg { display: block; }
 .account-card > * { position: relative; z-index: 1; }
 .account-card__balance { font-size: 24px; font-weight: 800; }
 .account-card--inactive { filter: grayscale(0.8); opacity: 0.7; }
+
+/* Cartão de crédito */
+.credit-card {
+  position: relative; overflow: hidden; color: #fff; border-radius: 20px; padding: 20px;
+  aspect-ratio: 1.586; display: flex; flex-direction: column; justify-content: space-between;
+  box-shadow: 0 18px 36px -18px rgba(42, 9, 117, 0.6);
+}
+.credit-card--compact { padding: 16px; border-radius: 18px; }
+.credit-card__chip {
+  width: 42px; height: 30px; border-radius: 7px;
+  background: linear-gradient(135deg, #f8e3a1, #d4a943 60%, #f3d685);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.15);
+}
+
+/* Chips horizontais (meses das faturas) */
+.chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
+.chip {
+  flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 2px;
+  padding: 10px 14px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface);
+  font-weight: 700; font-size: 13px; color: var(--text-2); cursor: pointer;
+}
+.chip small { font-weight: 600; font-size: 11.5px; color: var(--text-3); }
+.chip.active { background: var(--primary); border-color: var(--primary); color: #fff; box-shadow: 0 10px 20px -10px var(--primary); }
+.chip.active small { color: rgba(255, 255, 255, 0.85); }
 
 /* Auth pages */
 .auth { min-height: 100vh; display: grid; grid-template-columns: 1.05fr 1fr; }

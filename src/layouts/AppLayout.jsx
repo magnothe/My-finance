@@ -3,6 +3,7 @@ import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
   LayoutDashboard, Wallet, Tags, ArrowDownLeft, ArrowUpRight, ArrowLeftRight, Target, PiggyBank, ChartPie,
   User, Settings, LogOut, Plus, Menu, ShieldCheck, Users, House, ChartColumn, Sun, Moon,
+  Repeat, CreditCard, FileText, ShoppingBag,
 } from 'lucide-react';
 import { Logo } from '../components/ui';
 import TransactionForm from '../components/TransactionForm';
@@ -18,6 +19,11 @@ export const NAV = [
   { to: '/app/receitas', label: 'Receitas', icon: ArrowDownLeft },
   { to: '/app/despesas', label: 'Despesas', icon: ArrowUpRight },
   { to: '/app/transferencias', label: 'Transferências', icon: ArrowLeftRight },
+  { to: '/app/recorrencias', label: 'Recorrentes', icon: Repeat },
+  { section: 'Cartões' },
+  { to: '/app/cartoes', label: 'Cartões de crédito', icon: CreditCard },
+  { to: '/app/faturas', label: 'Faturas', icon: FileText },
+  { to: '/app/compras', label: 'Compras parceladas', icon: ShoppingBag },
   { section: 'Organização' },
   { to: '/app/contas', label: 'Contas', icon: Wallet },
   { to: '/app/categorias', label: 'Categorias', icon: Tags },
