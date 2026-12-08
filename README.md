@@ -2,6 +2,8 @@
 
 Frontend do **MyFinance**, *sua vida financeira organizada em um só lugar*.
 
+> 🌐 **Aplicação:** https://myfinance-web.vercel.app
+>
 > API: [magnothe/My-financeApi](https://github.com/magnothe/My-financeApi)
 
 **Stack:** React 18 · Vite · React Router · Axios · Recharts · lucide-react · CSS com design tokens
