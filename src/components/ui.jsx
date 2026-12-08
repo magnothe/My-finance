@@ -1,18 +1,33 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import { ChevronLeft, ChevronRight, Moon, Sun, X, Inbox, Tag } from 'lucide-react';
 import { useTheme } from '../contexts/ThemeContext';
 import { CATEGORY_ICONS, ACCOUNT_ICONS } from '../utils/icons';
 import { MONTHS, STATUS, formatMoney } from '../utils/format';
 
+/** Marca: um "M" que vira linha de crescimento, terminando numa moeda dourada. */
+export function LogoMark({ size = 36 }) {
+  const id = useId().replace(/:/g, '');
+  return (
+    <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden="true" className="logo__mark">
+      <defs>
+        <linearGradient id={`lg${id}`} x1="0" y1="1" x2="1" y2="0">
+          <stop offset="0" stopColor="#3B0FB0" />
+          <stop offset=".55" stopColor="#7C3AED" />
+          <stop offset="1" stopColor="#E879F9" />
+        </linearGradient>
+      </defs>
+      <rect width="64" height="64" rx="18" fill={`url(#lg${id})`} />
+      <path d="M15 47V21l16 16 18-20" fill="none" stroke="#fff" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="49" cy="17" r="5.5" fill="#FCD34D" />
+    </svg>
+  );
+}
+
 export function Logo({ light = false, to }) {
   const content = (
     <>
-      <span className="logo__mark">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M5 18V7l7 6.5L19 7v11" />
-        </svg>
-      </span>
-      MyFinance
+      <LogoMark />
+      <span className="logo__word"><span>My</span><b>Finance</b></span>
     </>
   );
   const cls = `logo ${light ? 'logo--light' : ''}`;

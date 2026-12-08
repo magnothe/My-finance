@@ -15,6 +15,10 @@ Frontend do **MyFinance**, *sua vida financeira organizada em um só lugar*.
 - **Responsivo**: menu lateral no computador; no celular/tablet, barra inferior com botão central **+** para lançar receitas/despesas rapidamente.
 - Feedback visual em tudo: toasts, carregamento, estados vazios, validação de formulário e confirmações.
 
+## Marca
+
+Um "M" que vira linha de crescimento e termina numa moeda dourada — minimalista e reconhecível até em 16px. Fonte em [`public/favicon.svg`](public/favicon.svg); o componente `LogoMark` usa o mesmo desenho. Ícones gerados: `favicon.ico`, PNGs para iOS/Android (`apple-touch-icon`, `icon-192/512`, `icon-maskable-512`), `site.webmanifest` e `og-image.png` (prévia ao compartilhar o link).
+
 ## Telas
 
 | Área | Telas |
