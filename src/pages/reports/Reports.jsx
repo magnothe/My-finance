@@ -136,7 +136,7 @@ function TransactionsReport({ data, type, colors }) {
       <div className="grid grid--2">
         <div className="card">
           <div className="card__header"><h3 className="card__title">Por categoria</h3></div>
-          <div className="row" style={{ gap: 16, alignItems: 'center' }}>
+          <div className="row pie-legend" style={{ gap: 16, alignItems: 'center' }}>
             <div style={{ width: 160, height: 160, flexShrink: 0 }}>
               <ResponsiveContainer>
                 <PieChart>
@@ -180,15 +180,15 @@ function TransactionsReport({ data, type, colors }) {
         <div className="card__header" style={{ paddingBottom: 14 }}><h3 className="card__title">{type === 'expense' ? 'Maiores despesas' : 'Maiores receitas'}</h3></div>
         <div className="table-wrap">
           <table className="table">
-            <thead><tr><th>Data</th><th>Descrição</th><th>Categoria</th><th>Conta</th><th>Status</th><th className="right">Valor</th></tr></thead>
+            <thead><tr><th>Data</th><th>Descrição</th><th className="hide-sm">Categoria</th><th className="hide-sm">Conta</th><th className="hide-sm">Status</th><th className="right">Valor</th></tr></thead>
             <tbody>
               {data.top.map((tx) => (
                 <tr key={tx.id}>
                   <td>{formatDate(tx.competence_date, { day: '2-digit', month: 'short' })}</td>
                   <td>{tx.description}</td>
-                  <td>{tx.category?.name}</td>
-                  <td>{tx.account?.name}</td>
-                  <td><StatusBadge status={tx.effective_status} /></td>
+                  <td className="hide-sm">{tx.category?.name}</td>
+                  <td className="hide-sm">{tx.account?.name}</td>
+                  <td className="hide-sm"><StatusBadge status={tx.effective_status} /></td>
                   <td className={`right ${tone}`} style={{ fontWeight: 700 }}>{formatMoney(tx.amount)}</td>
                 </tr>
               ))}
@@ -277,14 +277,14 @@ function CardsReport({ data }) {
         {!data.purchases.length ? <EmptyState title="Nenhuma compra no período" /> : (
           <div className="table-wrap">
             <table className="table">
-              <thead><tr><th>Data</th><th>Descrição</th><th>Cartão</th><th>Parcelas</th><th className="right">Total</th></tr></thead>
+              <thead><tr><th>Data</th><th>Descrição</th><th className="hide-sm">Cartão</th><th className="hide-sm">Parcelas</th><th className="right">Total</th></tr></thead>
               <tbody>
                 {data.purchases.map((p) => (
                   <tr key={p.id} style={{ opacity: p.status === 'cancelled' ? 0.5 : 1 }}>
                     <td>{formatDate(p.purchase_date, { day: '2-digit', month: 'short' })}</td>
                     <td>{p.description}</td>
-                    <td>{p.card?.name}</td>
-                    <td>{p.paid_installments}/{p.installments_count} pagas</td>
+                    <td className="hide-sm">{p.card?.name}</td>
+                    <td className="hide-sm">{p.paid_installments}/{p.installments_count} pagas</td>
                     <td className="right" style={{ fontWeight: 700 }}>{formatMoney(p.total_amount)}</td>
                   </tr>
                 ))}

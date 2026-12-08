@@ -37,9 +37,9 @@ export default function Invoices() {
                   <div className="list-item__meta">
                     Fecha {formatDate(inv.closing_date, { day: '2-digit', month: 'short' })} · vence {formatDate(inv.due_date, { day: '2-digit', month: 'short' })}
                     {inv.paid_at && ` · paga em ${formatDate(inv.paid_at, { day: '2-digit', month: 'short' })}`}
+                    <InvoiceBadge status={inv.effective_status} />
                   </div>
                 </div>
-                <InvoiceBadge status={inv.effective_status} />
                 <div className="list-item__amount" style={{ minWidth: 100 }}>{formatMoney(inv.total_amount)}</div>
                 {['closed', 'overdue'].includes(inv.effective_status) && inv.total_amount > 0 && (
                   <button type="button" className="btn btn--primary btn--sm" onClick={() => setPaying(inv)}>Pagar</button>

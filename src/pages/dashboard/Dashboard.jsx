@@ -205,7 +205,7 @@ export default function Dashboard() {
                 {data.byCategory.length === 0 ? (
                   <EmptyState title="Sem despesas pagas">Nenhuma despesa paga neste mês.</EmptyState>
                 ) : (
-                  <div className="row" style={{ gap: 16, alignItems: 'center' }}>
+                  <div className="row pie-legend" style={{ gap: 16, alignItems: 'center' }}>
                     <div style={{ width: 130, height: 130, flexShrink: 0 }}>
                       <ResponsiveContainer>
                         <PieChart>
