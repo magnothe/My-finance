@@ -2,7 +2,7 @@
 
 Frontend do **MyFinance**, *sua vida financeira organizada em um só lugar*.
 
-> 🌐 **Aplicação:** https://myfinance-web.vercel.app
+> 🌐 **Aplicação:** https://myfinance-web-mocha.vercel.app
 >
 > API: [magnothe/My-financeApi](https://github.com/magnothe/My-financeApi)
 
